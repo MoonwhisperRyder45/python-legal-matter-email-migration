@@ -54,3 +54,8 @@ Above is the happy path. The production checklist: The details below apply to Py
 - **Python Legal Matter Email Migration:** By default mail goes through a **shared** verified sender — fine for tests, but generic From + limited volume + shared reputation.
 - **Python Legal Matter Email Migration:** For production, verify **your own** domain: `POST /v1/email/domain/verify` with `{"domain":"mail.yourco.com"}`, add the returned **SPF / DKIM / DMARC** DNS records, then send with `from: "you@mail.yourco.com"`.
 - **Python Legal Matter Email Migration:** Use a dedicated subdomain and **warm it up** (ramp volume over days) to protect deliverability.
+
+## Questions people ask
+
+**Is there an SDK I should install first?**  
+No. `src/infrai_client.py` reaches `email.send` over plain HTTP, which is why the whole setup is `python3` plus one environment variable. For a legal matter email migration example that is the entire dependency story.
